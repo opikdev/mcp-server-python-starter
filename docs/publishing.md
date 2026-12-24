@@ -8,6 +8,8 @@ Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`. It runs lint and te
 | PyPI package | The repo variable `PYPI_PUBLISH` is `true` | Add a trusted publisher on PyPI for this repo, the `release.yml` workflow, and the `pypi` environment |
 | MCP Registry | The repo variable `MCP_REGISTRY_PUBLISH` is `true` | PyPI publishing must work first, and the GHCR package must be public, because the registry checks the `mcp-name` comment in the package README and the image label |
 
+Every Monday, the Security workflow scans the latest released image again. If it fails, update the base image and release a new version.
+
 ## Release
 
 1. Bump `version` in `pyproject.toml`, both `version` fields in `server.json`, and the image tag in its `oci` package `identifier`, then run `uv lock`.
